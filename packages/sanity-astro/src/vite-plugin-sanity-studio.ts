@@ -1,7 +1,45 @@
 import type {PartialDeep} from 'type-fest'
-import type {PluginOption} from 'vite'
+import type {ConfigEnv, PluginOption, UserConfig} from 'vite'
 
 import {normalizeStudioBasePath} from './studio-base-path'
+
+/**
+ * Lets Vite's dependency scan reach the embedded Studio (#435). The Studio route lives in
+ * `@sanity/astro` and imports the project's `sanity.config` through the `sanity:studio` virtual
+ * module, so the startup scan never sees `sanity`, its plugins, or the Studio's own imports. Vite
+ * then finds them on the first `/admin` load, optimizes again and reloads the page, and chunks the
+ * browser already asked for (or imports lazily later, like Sanity's `refractor` syntax
+ * highlighting) answer `504 Outdated Optimize Dep`.
+ */
+export const STUDIO_OPTIMIZE_DEPS_ENTRIES = ['sanity.config.{js,jsx,mjs,mts,ts,tsx}']
+
+/**
+ * Imported where the scan cannot follow. `sanity:client` imports `@sanity/client` from the project
+ * root, where it is installed as a peer dependency. The Studio route imports `history` from
+ * `@sanity/astro`, so the nested form finds it when pnpm does not hoist it.
+ */
+export const STUDIO_OPTIMIZE_DEPS_INCLUDE = ['@sanity/client', '@sanity/astro > history']
+
+/**
+ * Vite 6 and older pre-bundle for `es2020`/`chrome87`, and esbuild refuses top-level await for
+ * that target. `@sanity/vision` depends on `@sanity-labs/groq-wasm`, which awaits its WASM fetch
+ * at the top level, so pre-bundling a `sanity.config` with `visionTool()` fails; since the scan
+ * reaches `sanity.config` at startup, that failure takes every page's client modules down with
+ * it. Vite 7 raised the target to browsers that support top-level await, and Vite 8 pre-bundles
+ * with Rolldown and warns when `esbuildOptions` is set, so only older Vite gets the override.
+ */
+export const STUDIO_OPTIMIZE_DEPS_ESBUILD_OPTIONS = {supported: {'top-level-await': true}}
+
+/**
+ * Vite 7 is the first to call `config` hooks with a plugin context, so a missing `viteVersion`
+ * means Vite 6 or older.
+ */
+export function preBundlesWithLegacyEsbuildTarget(viteVersion: string | undefined): boolean {
+  const major = Number(viteVersion?.split('.')[0])
+  return Number.isNaN(major) || major < 7
+}
+
+type ConfigHookContext = {meta?: {viteVersion?: string}}
 
 export function vitePluginSanityStudio(resolvedOptions: {
   studioBasePath?: string
@@ -12,6 +50,20 @@ export function vitePluginSanityStudio(resolvedOptions: {
 
   return {
     name: 'sanity:studio',
+    config(this: ConfigHookContext | undefined, _config: UserConfig, {command}: ConfigEnv) {
+      if (command !== 'serve' || !resolvedOptions.studioBasePath) {
+        return
+      }
+      return {
+        optimizeDeps: {
+          entries: STUDIO_OPTIMIZE_DEPS_ENTRIES,
+          include: STUDIO_OPTIMIZE_DEPS_INCLUDE,
+          ...(preBundlesWithLegacyEsbuildTarget(this?.meta?.viteVersion)
+            ? {esbuildOptions: STUDIO_OPTIMIZE_DEPS_ESBUILD_OPTIONS}
+            : {}),
+        },
+      }
+    },
     resolveId(id: string) {
       if (id === virtualModuleId) {
         return resolvedVirtualModuleId
