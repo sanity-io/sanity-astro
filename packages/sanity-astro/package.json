@@ -35,6 +35,11 @@
       "types": "./dist/loader.d.mts",
       "default": "./dist/loader.mjs"
     },
+    "./middleware": {
+      "types": "./dist/visual-editing/middleware.ts",
+      "import": "./dist/visual-editing/middleware.ts",
+      "default": "./dist/visual-editing/middleware.ts"
+    },
     "./studio/studio-route.astro": "./dist/studio/studio-route.astro",
     "./studio/studio-route-hash.astro": "./dist/studio/studio-route-hash.astro",
     "./studio/studio-component.tsx": "./dist/studio/studio-component.tsx",
@@ -42,6 +47,7 @@
     "./image/service": "./dist/image/service.ts",
     "./visual-editing": "./dist/visual-editing/index.ts",
     "./visual-editing/component": "./dist/visual-editing/visual-editing-component.tsx",
+    "./visual-editing-legacy": "./dist/visual-editing/visual-editing-legacy.astro",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -49,7 +55,7 @@
   },
   "scripts": {
     "build": "tsdown --config-loader native",
-    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./studio/studio-route.astro ./studio/studio-route-hash.astro ./image ./image/service ./visual-editing",
+    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./studio/studio-route.astro ./studio/studio-route-hash.astro ./image ./image/service ./visual-editing ./visual-editing-legacy",
     "clean": "rimraf dist && rimraf .turbo && rimraf node_modules",
     "dev": "tsdown --config-loader native --watch",
     "prepublishOnly": "pnpm build",
