@@ -9,7 +9,7 @@ import {applyPresentationHistoryUpdate, getPresentationUrl, shouldPublishUrl} fr
 
 const astroFilePath = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  './visual-editing.astro',
+  './visual-editing-reload.astro',
 )
 const astroSource = readFileSync(astroFilePath, 'utf8')
 
@@ -18,7 +18,9 @@ function extractScripts(source: string): {inlineScript: string; moduleScript: st
   const moduleMatch = source.match(/<script>([\s\S]*?)<\/script>/)
 
   if (!inlineMatch?.[1] || !moduleMatch?.[1]) {
-    throw new Error('Expected both inline and module <script> blocks in visual-editing.astro')
+    throw new Error(
+      'Expected both inline and module <script> blocks in visual-editing-reload.astro',
+    )
   }
 
   return {
@@ -32,11 +34,11 @@ const {inlineScript, moduleScript} = extractScripts(astroSource)
 type Listener = (event?: any) => void
 
 function createBrowserEnv({
-                            href = 'http://localhost:4321/movies/alien',
-                            inIframe = true,
-                            readyState = 'complete',
-                            initialCookie = '',
-                          }: {
+  href = 'http://localhost:4321/movies/alien',
+  inIframe = true,
+  readyState = 'complete',
+  initialCookie = '',
+}: {
   href?: string
   inIframe?: boolean
   readyState?: 'loading' | 'complete'
@@ -120,7 +122,7 @@ function createBrowserEnv({
       windowListeners.get(type)?.delete(listener)
     }),
     dispatchWindowEvent(type: string, event?: any) {
-      for (const listener of [...(windowListeners.get(type) ?? [])]) {
+      for (const listener of Array.from(windowListeners.get(type) ?? [])) {
         listener(event)
       }
     },
@@ -146,7 +148,7 @@ function createBrowserEnv({
       documentListeners.get(type)?.delete(listener)
     }),
     dispatchDocumentEvent(type: string, event?: any) {
-      for (const listener of [...(documentListeners.get(type) ?? [])]) {
+      for (const listener of Array.from(documentListeners.get(type) ?? [])) {
         listener(event)
       }
     },
@@ -216,10 +218,7 @@ async function runModuleBridge(
       /import\(["']@sanity\/visual-editing\/enable-visual-editing["']\)/g,
       'Promise.resolve({ enableVisualEditing: __deps.enableVisualEditing })',
     )
-    .replace(
-      /import\(["']\.\/history\.js["']\)/g,
-      'Promise.resolve(__deps)',
-    )
+    .replace(/import\(["']\.\/history\.js["']\)/g, 'Promise.resolve(__deps)')
 
   const runner = new Function('window', 'document', '__deps', executable)
   runner(env.windowObj, env.documentObj, {
