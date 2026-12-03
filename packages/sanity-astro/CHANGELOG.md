@@ -1,5 +1,11 @@
 # @sanity/astro
 
+## 4.1.2
+
+### Patch Changes
+
+- [#550](https://github.com/sanity-io/sanity-astro/pull/550) [`67999e9`](https://github.com/sanity-io/sanity-astro/commit/67999e98f5d77a160b15d1d427162b379dbee16b) Thanks [@stipsan](https://github.com/stipsan)! - Allow `sanity` v7 as a peer dependency
+
 ## 4.1.1
 
 ### Patch Changes
