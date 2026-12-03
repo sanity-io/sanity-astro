@@ -4,7 +4,8 @@ packages:
 
 overrides:
   'braces@<3.0.3': '>=3.0.3'
-  'ws@>=8.0.0 <8.17.1': '>=8.23.1'
+  # GHSA-37g9-w4hg-h9qr / CVE-2026-140009: memory exhaustion DoS, fixed in 8.23.0
+  'ws@>=8.0.0 <8.23.0': '>=8.23.1'
   # GHSA-p4f5-76q4-ffq7: Vite 8 dev-server RCE / server.fs bypass
   'vite@>=8.0.0 <8.3.7': '8.3.8'
 
