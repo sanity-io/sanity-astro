@@ -1,5 +1,11 @@
 # @sanity/astro
 
+## 4.1.3
+
+### Patch Changes
+
+- [#554](https://github.com/sanity-io/sanity-astro/pull/554) [`97eab49`](https://github.com/sanity-io/sanity-astro/commit/97eab49d4ad975973226574debb091d3eb2df290) Thanks [@stipsan](https://github.com/stipsan)! - Require a stable `sanity` 7 release in the peer range (`^7.0.0` instead of `^7.0.0-0`)
+
 ## 4.1.2
 
 ### Patch Changes
