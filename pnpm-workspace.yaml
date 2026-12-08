@@ -23,3 +23,16 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@sanity/client@8.11.0'
   - '@sanity/image-url@2.2.0'
+  - '@sanity/access-ui@7.0.0'
+  - '@sanity/diff@7.0.0'
+  - '@sanity/icons@5.4.1'
+  - '@sanity/mutator@7.0.0'
+  - '@sanity/schema@7.0.0'
+  - '@sanity/types@7.0.0'
+  - '@sanity/ui@4.4.16'
+  - '@sanity/util@7.0.0'
+  - '@sanity/validation@7.0.0'
+  - '@sanity/vision@7.0.0'
+  - get-it@9.8.0
+  - groq@7.0.0
+  - sanity@7.0.0
