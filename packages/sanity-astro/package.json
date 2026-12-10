@@ -35,6 +35,11 @@
       "types": "./dist/loader.d.mts",
       "default": "./dist/loader.mjs"
     },
+    "./middleware": {
+      "types": "./dist/visual-editing/middleware.ts",
+      "import": "./dist/visual-editing/middleware.ts",
+      "default": "./dist/visual-editing/middleware.ts"
+    },
     "./studio/studio-route.astro": "./dist/studio/studio-route.astro",
     "./studio/studio-route-hash.astro": "./dist/studio/studio-route-hash.astro",
     "./studio/studio-component.tsx": "./dist/studio/studio-component.tsx",
@@ -42,6 +47,7 @@
     "./image/service": "./dist/image/service.ts",
     "./visual-editing": "./dist/visual-editing/index.ts",
     "./visual-editing/component": "./dist/visual-editing/visual-editing-component.tsx",
+    "./visual-editing-legacy": "./dist/visual-editing/visual-editing-legacy.astro",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -49,7 +55,7 @@
   },
   "scripts": {
     "build": "tsdown --config-loader native",
-    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./studio/studio-route.astro ./studio/studio-route-hash.astro ./image ./image/service ./visual-editing",
+    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./studio/studio-route.astro ./studio/studio-route-hash.astro ./image ./image/service ./visual-editing ./visual-editing-legacy",
     "clean": "rimraf dist && rimraf .turbo && rimraf node_modules",
     "dev": "tsdown --config-loader native --watch",
     "prepublishOnly": "pnpm build",
@@ -59,7 +65,7 @@
   },
   "dependencies": {
     "@sanity/image-url": "^2.2.0",
-    "@sanity/visual-editing": "^6.1.1",
+    "@sanity/visual-editing": "^6.2.1",
     "@vercel/stega": "^1.1.0",
     "groq-js": "^2.0.0",
     "history": "^5.3.0",
@@ -67,10 +73,10 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@sanity/client": "^8.11.0",
+    "@sanity/client": "^8.18.0",
     "@sanity/comlink": "^4.0.3",
     "@sanity/presentation-comlink": "^2.2.3",
-    "@sanity/visual-editing-standalone": "^2.0.2",
+    "@sanity/visual-editing-standalone": "^2.0.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/serialize-javascript": "^5.0.4",
@@ -80,9 +86,9 @@
     "jsdom": "^29.1.1",
     "playwright": "^1.52.0",
     "publint": "^0.3.24",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3",
-    "sanity": "^6.20.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
     "serialize-javascript": "^7.1.2",
     "tsdown": "^0.23.0",
     "type-fest": "^4.41.0",
