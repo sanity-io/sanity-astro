@@ -1,5 +1,7 @@
 # The Official Sanity integration for Astro
 
+>**[CHANGE -- the Readme will keep the initial setup, having first predicated that you can find it in action in the relevante xample, so that an example, then basic configuration complete its content, which remainder then handa off to the new RUNBOOK.md, which comprises the main bulk below, also reorganizes into more straightforward sections which refer to its own Appendix section for any detailed discussion of how things are implemented]**
+
 This integration enables the [Sanity Client][sanity-client] in your [Astro][astro] project and lets you embed Sanity Studio on a route. Astro is an all-in-one web framework that supports a range of UI languages and can be deployed in most places.
 
 - [Installation](#installation)
@@ -983,6 +985,7 @@ The `apps` folder holds runnable examples. Each one reads published content from
 | [`apps/cinema`](https://github.com/sanity-io/sanity-astro/tree/main/apps/cinema)                 | A static site on Astro 7 with content collections loaded through `sanityLoader`, an embedded Studio and Tailwind CSS                                                                                                                                                                                                                                                                                                    | `pnpm dev:cinema`         |
 | [`apps/movies`](https://github.com/sanity-io/sanity-astro/tree/main/apps/movies)                 | Server rendering, Visual Editing and the Presentation tool. Needs `SANITY_API_READ_TOKEN`; see the app README                                                                                                                                                                                                                                                                                                           | `pnpm dev:movies`         |
 | [`apps/observatory`](https://github.com/sanity-io/sanity-astro/tree/main/apps/observatory)       | A reference implementation of advanced Sanity features (sync tag caching, draft preview, Visual Editing) on Astro 7, built without `@sanity/astro`. Its Studio is [`apps/observatory-studio`](https://github.com/sanity-io/sanity-astro/tree/main/apps/observatory-studio) and its Sanity Function is in [`apps/observatory-functions`](https://github.com/sanity-io/sanity-astro/tree/main/apps/observatory-functions) | `pnpm dev:observatory`    |
+| [`apps/example-latest-visual-edit`](https://github.com/sanity-io/sanity-astro/tree/main/apps/example-latest-visual-edit)       | A reference implementation of stable advanced Sanity features, without needing changes in how you use @sanity/astro (Visual Editing with perspective sync, stable even on complex pages, edge deploy capable) on Astro 7. Its Studio is simple, embedded as before, via url path defaulted to /admin or via click-to-edit on monitoring website.| `pnpm dev:example-latest-visual-edit`    |
 
 ### Resources
 
