@@ -17,7 +17,7 @@
     "@sanity/image-url": "^2.1.1",
     "@sanity/preview-url-secret": "^4.1.4",
     "@sanity/visual-editing-standalone": "^2.0.0",
-    "@vercel/functions": "^3.9.3",
+    "@vercel/functions": "^4.0.0",
     "astro": "^7.2.1",
     "groq": "^6.9.2"
   },
