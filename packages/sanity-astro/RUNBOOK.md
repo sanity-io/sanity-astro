@@ -2,7 +2,7 @@
 
 This integration enables the [Sanity Client][sanity-client] in your [Astro][astro] project and lets you embed Sanity Studio on a route. Astro is an all-in-one web framework that supports a range of UI languages and can be deployed in most places.
 
-- [Installation](#installation)
+- [Installation in Detail](#installation-in-detail)
   - [Manual installation of dependencies](#manual-installation-of-dependencies)
   - [Types for `sanity:client` and `sanity:studio`](#types-for-sanityclient-and-sanitystudio)
 - [Usage](#usage)
@@ -18,7 +18,7 @@ This integration enables the [Sanity Client][sanity-client] in your [Astro][astr
 - [Examples](#examples)
   - [Resources](#resources)
 
-## Installation
+## Installation in Detail
 
 In your Astro project, run the following command to install the Sanity integration:
 
@@ -778,18 +778,25 @@ By default `VisualEditing` reloads the whole page with `window.location.reload()
 
 | Strategy                                  | What the editor sees                                                                   | Trade-off                                                                                                                                                                                                                                                            |
 | ----------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `'reload'` (default)                      | The page reloads on every refresh.                                                     | Every edit costs a full page load and resets scroll, focus and form state, but the page is always exactly what the server renders and every script runs again.                                                                                                       |
-| `{type: 'reload', followUpDelayMs: 1200}` | The page reloads, then reloads once more `followUpDelayMs` after it is back.           | Catches text typed in the Studio while the first reload was in flight, which a plain reload can miss until the next edit, at the cost of a second reload per change. A snapshot that lands during the reload, or a dropped refresh, arms it. Needs `sessionStorage`. |
-| `'in-place'`                              | Stega text updates as the editor types, then the page morphs to the fresh server HTML. | Scroll, focus and the Presentation connection survive, but DOM injected by third-party scripts is removed and those scripts do not run again. See below.                                                                                                             |
+| `'enhanced reload'` (default)                      | The page reloads on every refresh, then silently loads again to catch typical shortly delayed typing, like punctuation after a phrase. The delay is set for usual situations, but can be tunned by an environmental for very slow internet access, etc..                                                   | Every edit costs a full page load and resets scroll, focus and form state, but the page is always exactly what the server renders, and every script runs again, so complex pages all work.                                                                                                       |
+| `'in-place'` (experimental)                             | Stega text updates as the editor types, then the page morphs to the fresh server HTML. | Scroll, focus and the Presentation connection survive editing, but page elements from DOM injection by third-party scripts are removed. Those scripts do not run again, so the visible page alters, missing these elements until a manual refresh might be called, when it would alter back. See below.                                                                                                             |
+
+### Default enhanced reload
+
+For the now-enhanced default reload behavior, the usual VisualEditing component use is continued in Layout.astro:
 
 ```astro
-<VisualEditing
-  enabled={visualEditingEnabled}
-  experimental_refreshStrategy={{type: 'reload', followUpDelayMs: 1200}}
-/>
+<VisualEditing enabled={visualEditingEnabled} />
 ```
 
-An object prop needs Astro's double brackets, `{{ }}`, so the template passes the object rather than its text.
+Edits reach the page via browser reload to query the fresh Data Lake content, and a timed second reload catches any typing that got missed during the initial reload. 
+
+The timing works because of human behavior. Often there is a slight pause before goping on, and little typing, such as a punctuation that completes a phrase. 
+
+If the delay is longer, usually further typing will go on, and be fully picked up by the next change triggered refresh.
+
+The extra refresh is usually invisible, except for the completion of typing appearing.
+
 
 #### Experimental: refreshing in place
 
@@ -799,10 +806,9 @@ Pass `experimental_refreshStrategy="in-place"` to update the page without reload
 <VisualEditing enabled={visualEditingEnabled} experimental_refreshStrategy="in-place" />
 ```
 
-Edits then reach the page in two steps.
+An object prop needs Astro's double brackets, `{{ }}`, so the template passes the object rather than its text.
 
-1. **Instant text.** Presentation streams document changes to the overlays. `VisualEditing` listens to that stream and rewrites the stega-encoded text nodes rendered from the changed document as soon as the change arrives, before any request to your server. A node is rewritten only once the page has been seen rendering that field verbatim and the node still shows a value the field held before. Text your page transformed (truncated, formatted, upper-cased) and text built from several fields are left to the server render.
-2. **In-place morph.** Half a second after the last change, `VisualEditing` fetches the current URL and patches the live DOM with [idiomorph](https://github.com/bigskysoftware/idiomorph) so it matches the fresh server HTML. Everything the text patch cannot express (ordering, images, dates, references, conditionally rendered markup) updates here. Scroll position, focus, form state and the Presentation connection survive because the document never navigates. If the server has not caught up with the change yet, the fetch retries briefly, and a settle pass runs one second later.
+**In-place morph.** Half a second after each last change, `VisualEditing` fetches the current URL and patches the live DOM with [idiomorph](https://github.com/bigskysoftware/idiomorph) so it matches the fresh server HTML. Everything the text patch cannot express (ordering, images, dates, references, conditionally rendered markup) updates here. Scroll position, focus, form state and the Presentation connection survive because the document never navigates. If the server has not caught up with the change yet, the fetch retries briefly, and a settle pass runs one second later.
 
 The morph makes the DOM match the server HTML, with a short list of exceptions. It leaves the overlay host, Astro's dev toolbar and Vite's error overlay alone. In `<head>` it keeps only nodes a client injected at runtime, recognised by the `data-vite-dev-id`, `data-styled`, `data-styled-version` or `data-astro-transition-persist` attribute; every other head node, including `<title>`, `<meta>`, `<link>` and `<script>` tags, is reconciled against the fresh HTML. Hydrated `<astro-island>` elements keep their client-rendered subtree and receive the new `props` attribute, which Astro re-hydrates from. Form controls the visitor has typed in or toggled keep their value, and `class` and `style` on `<html>` and `<body>` stay as client scripts left them.
 
