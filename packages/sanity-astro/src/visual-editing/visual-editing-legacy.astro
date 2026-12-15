@@ -1,0 +1,73 @@
+---
+import type { enableVisualEditing } from '@sanity/visual-editing/enable-visual-editing'
+
+export interface Props
+  extends Pick<
+    NonNullable<Parameters<typeof enableVisualEditing>[0]>,
+    'zIndex' | 'keepStegaOnCopy'
+  > {
+  enabled?: boolean
+}
+
+const defaultEnabled =
+  import.meta.env.PUBLIC_SANITY_VISUAL_EDITING_ENABLED === 'true'
+
+const { enabled = defaultEnabled, zIndex, keepStegaOnCopy } = Astro.props
+---
+
+  {
+    enabled && (
+  <div
+    data-sanity-ve-engine="legacy"
+data-z-index={zIndex !== undefined ? String(zIndex) : undefined}
+data-keep-stega-on-copy={
+  keepStegaOnCopy !== undefined ? String(keepStegaOnCopy) : undefined
+}
+hidden
+/>
+)
+}
+
+<script>
+  let dispose: (() => void) | null = null
+
+async function mountLegacy(): Promise<void> {
+  dispose?.()
+  dispose = null
+
+  const marker = document.querySelector<HTMLElement>(
+    '[data-sanity-ve-engine="legacy"]',
+  )
+  if (!marker) return
+
+  const rawZ = marker.dataset.zIndex
+  const parsedZ =
+    rawZ !== undefined && rawZ !== '' && Number.isFinite(Number(rawZ))
+      ? Number(rawZ)
+      : rawZ
+  const keepStegaOnCopy =
+    marker.dataset.keepStegaOnCopy === 'true'
+      ? true
+      : marker.dataset.keepStegaOnCopy === 'false'
+        ? false
+        : undefined
+
+  const { enableVisualEditing } = await import(
+    '@sanity/visual-editing/enable-visual-editing'
+    )
+
+  dispose = enableVisualEditing({
+    ...(parsedZ !== undefined && parsedZ !== '' ? { zIndex: parsedZ } : {}),
+    ...(keepStegaOnCopy !== undefined ? { keepStegaOnCopy } : {}),
+  })
+}
+
+void mountLegacy()
+document.addEventListener('astro:page-load', () => {
+  void mountLegacy()
+})
+window.addEventListener('pagehide', () => {
+  dispose?.()
+  dispose = null
+})
+</script>
