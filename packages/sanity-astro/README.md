@@ -72,11 +72,29 @@ If you want to automate, a Sanity webhook can be aimed at a serverless site very
 
  ## And that's it...for today
 
-Perhaps it's evident that Sanity and Astro of today can look pretty inviting, for many websites. 
+Perhaps it's evident that Sanity and Astro of today can look pretty inviting, for many websites.
+
+### Need more detail?
 
 Of course there can be details, for special cases, and if you just want to understand more deeply.
 
 You'll find the usual Sanity depth documentation for this in the companion RUNBOOK.md file, when that's useful.
+
+### For futures...and confidence today
+
+One thing you can find in the RunBook is some brief discussion about future possibilities.
+
+Another is one more confidence point, that the newly enhanced strategy that improves your typing experience can be reverted if needed with an environmental. 
+
+Or that for any strategy, you can actually swap in the old method entirely, just updated so it can be coded with the fresh Sanity Studio 7.
+
+Again, you'll find this RunBook with all the details in RUNBOOK.md, right next to this traditional README.md.
+
+### Completing for the now
+
+What follows in the last section below, are the few details you need right now, to engage today's @sanity/astro with generations of Sanity Studio.
+
+They've been linked in the install notes already, but this is another mention to be sure you find them.
 
 ## Website App Dependency Details
 
