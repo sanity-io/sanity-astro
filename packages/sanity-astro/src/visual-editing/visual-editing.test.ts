@@ -38,11 +38,13 @@ function createBrowserEnv({
   inIframe = true,
   readyState = 'complete',
   initialCookie = '',
+  allowCookieWrite = true,
 }: {
   href?: string
   inIframe?: boolean
   readyState?: 'loading' | 'complete'
   initialCookie?: string
+  allowCookieWrite?: boolean
 } = {}) {
   let currentUrl = new URL(href)
   let cookieJar = initialCookie
@@ -138,7 +140,9 @@ function createBrowserEnv({
       return cookieJar
     },
     set cookie(value: string) {
-      cookieJar = value
+      if (allowCookieWrite) {
+        cookieJar = value
+      }
     },
     addEventListener: vi.fn((type: string, listener: Listener) => {
       if (!documentListeners.has(type)) documentListeners.set(type, new Set())
@@ -277,6 +281,24 @@ describe('visual-editing inline observer', () => {
     expect(env.windowObj.location.href).toBe('https://preview.example.com:8443/movies?keep=1#hero')
   })
 
+  it('keeps URL perspective params and falls back to location.replace when iframe cookies are blocked', () => {
+    const env = createBrowserEnv({
+      href: 'https://preview.example.com/movies?perspective=drafts',
+      allowCookieWrite: false,
+    })
+
+    runInlineObserver(env)
+
+    // Initial sync must not strip the param when cookie persistence failed
+    expect(env.replaceState).not.toHaveBeenCalled()
+
+    env.windowObj.__sanityVEConfig.syncPerspective(['r1', 'drafts'])
+    expect(env.reload).not.toHaveBeenCalled()
+    expect(env.replace).toHaveBeenCalledWith(
+      'https://preview.example.com/movies?sanity-preview-perspective=r1%2Cdrafts',
+    )
+  })
+
   it('switches perspective via postMessage and array payloads only when changed', () => {
     const env = createBrowserEnv({
       href: 'http://localhost:4321/movies',
@@ -334,6 +356,60 @@ describe('visual-editing inline observer', () => {
     })
 
     vi.advanceTimersByTime(400)
+    expect(env.reload).toHaveBeenCalledTimes(1)
+    expect(env.sessionStorage.getItem('sanity_sync_needed')).toBe(
+      'http://localhost:4321/movies/alien',
+    )
+  })
+
+  it('arms one post-load catch-up on mutation refresh, preserves in-flight mutations, and terminates cleanly', () => {
+    const env = createBrowserEnv({href: 'http://localhost:4321/movies/alien'})
+    runInlineObserver(env, {assureTypingInterval: 1200})
+
+    // Phase 1: committed mutation reloads on next turn and arms catch-up flag
+    env.windowObj.__sanityVEConfig.onMutationRefresh()
+    expect(env.reload).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(0)
+    expect(env.reload).toHaveBeenCalledTimes(1)
+    expect(env.sessionStorage.getItem('sanity_sync_needed')).toBe(
+      'http://localhost:4321/movies/alien',
+    )
+
+    // Blind window: a trailing mutation while reload is in flight re-arms the flag without reloading twice
+    env.sessionStorage.removeItem('sanity_sync_needed')
+    env.windowObj.__sanityVEConfig.onMutationRefresh()
+    expect(env.reload).toHaveBeenCalledTimes(1)
+    expect(env.sessionStorage.getItem('sanity_sync_needed')).toBe(
+      'http://localhost:4321/movies/alien',
+    )
+
+    // Phase 2: reloaded page consumes flag, fires one catch-up reload, and leaves flag cleared
+    const arrived = createBrowserEnv({
+      href: 'http://localhost:4321/movies/alien',
+      readyState: 'complete',
+    })
+    arrived.sessionStorage.setItem('sanity_sync_needed', 'http://localhost:4321/movies/alien')
+    runInlineObserver(arrived, {assureTypingInterval: 1200})
+
+    vi.advanceTimersByTime(1200)
+    expect(arrived.reload).toHaveBeenCalledTimes(1)
+    expect(arrived.sessionStorage.getItem('sanity_sync_needed')).toBeNull()
+  })
+
+  it('upgrades an active catch-up timer to re-arm follow-up when a new mutation arrives during countdown', () => {
+    const env = createBrowserEnv({
+      href: 'http://localhost:4321/movies/alien',
+      readyState: 'complete',
+    })
+    env.sessionStorage.setItem('sanity_sync_needed', 'http://localhost:4321/movies/alien')
+    runInlineObserver(env, {assureTypingInterval: 1200})
+
+    vi.advanceTimersByTime(400)
+    env.windowObj.dispatchWindowEvent('message', {
+      data: {type: 'presentation/snapshot-event', data: {event: {type: 'mutation'}}},
+    })
+
+    vi.advanceTimersByTime(800)
     expect(env.reload).toHaveBeenCalledTimes(1)
     expect(env.sessionStorage.getItem('sanity_sync_needed')).toBe(
       'http://localhost:4321/movies/alien',
@@ -492,6 +568,36 @@ describe('visual-editing module bridge', () => {
     // 3. Pagehide tears down enableVisualEditing
     env.windowObj.dispatchWindowEvent('pagehide')
     expect(cleanupSpy).toHaveBeenCalledTimes(1)
+  })
+
+  it('forwards mutation refreshes and perspective changes from enableVisualEditing', async () => {
+    const mutationEnv = createBrowserEnv({href: 'http://localhost:4321/movies/alien'})
+    runInlineObserver(mutationEnv, {assureTypingInterval: 1200})
+
+    const mutationMock = vi.fn((_options: Record<string, any>) => vi.fn())
+    await runModuleBridge(mutationEnv, mutationMock)
+
+    await expect(
+      mutationMock.mock.calls[0][0].refresh({source: 'mutation'}),
+    ).resolves.toBeUndefined()
+    vi.advanceTimersByTime(0)
+    expect(mutationEnv.reload).toHaveBeenCalledTimes(1)
+    expect(mutationEnv.sessionStorage.getItem('sanity_sync_needed')).toBe(
+      'http://localhost:4321/movies/alien',
+    )
+
+    const perspectiveEnv = createBrowserEnv({
+      href: 'http://localhost:4321/movies/alien',
+      initialCookie: 'sanity-perspective-localhost-4321=published',
+    })
+    runInlineObserver(perspectiveEnv)
+
+    const perspectiveMock = vi.fn((_options: Record<string, any>) => vi.fn())
+    await runModuleBridge(perspectiveEnv, perspectiveMock)
+
+    perspectiveMock.mock.calls[0][0].onPerspectiveChange('drafts')
+    expect(perspectiveEnv.getCookieRaw()).toContain('sanity-perspective-localhost-4321=drafts')
+    expect(perspectiveEnv.reload).toHaveBeenCalledTimes(1)
   })
 
   it('forwards string zIndex and leaves keepStegaOnCopy undefined when omitted', async () => {

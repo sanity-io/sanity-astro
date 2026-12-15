@@ -24,7 +24,14 @@ export default defineConfig(
       structureTool(),
       visionTool(),
       presentationTool({
-        previewUrl,
+        previewUrl: {
+          initial: previewUrl,
+          previewMode: {
+            // critical to assure only published content unless in visual editing
+            enable: '/',
+            shareAccess: false,
+          },
+        },
         resolve: {
           // Maps a URL in the preview to the corresponding Sanity document,
           // so opening /posts/my-slug in Presentation opens that post in the sidebar.

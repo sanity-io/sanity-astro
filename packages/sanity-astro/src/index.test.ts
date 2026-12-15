@@ -542,6 +542,27 @@ describe('sanity integration env option', () => {
   })
 })
 
+describe('sanity integration middleware', () => {
+  it('registers @sanity/astro/middleware with order "pre" when addMiddleware is available', async () => {
+    const integration = sanityIntegration({projectId: 'project-id', dataset: 'dataset-name'})
+    const addMiddleware = vi.fn()
+
+    await integration.hooks['astro:config:setup']!({
+      addMiddleware,
+      config: {output: 'server'},
+      injectRoute: vi.fn(),
+      updateConfig: vi.fn(),
+      injectScript: vi.fn(),
+    } as never)
+
+    expect(addMiddleware).toHaveBeenCalledTimes(1)
+    expect(addMiddleware).toHaveBeenCalledWith({
+      order: 'pre',
+      entrypoint: '@sanity/astro/middleware',
+    })
+  })
+})
+
 describe('sanityImageService', () => {
   it('points image.service at the shipped service and passes its config through', () => {
     expect(sanityImageService()).toEqual({entrypoint: '@sanity/astro/image/service', config: {}})
