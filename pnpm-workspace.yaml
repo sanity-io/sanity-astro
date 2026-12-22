@@ -23,3 +23,5 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@sanity/client@8.11.0'
   - '@sanity/image-url@2.2.0'
+  - '@sanity/comlink@4.1.2'
+  - '@sanity/presentation-comlink@2.2.6'
