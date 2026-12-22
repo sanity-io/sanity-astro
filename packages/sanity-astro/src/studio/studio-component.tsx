@@ -115,7 +115,9 @@ export function StudioComponent(props: {
         overflow: 'auto',
       }}
     >
-      <Studio config={resolvedConfig} unstable_history={history} />
+      <React.Suspense fallback={null}>
+        <Studio config={resolvedConfig} unstable_history={history} />
+      </React.Suspense>
     </div>
   )
 }

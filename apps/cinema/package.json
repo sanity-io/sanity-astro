@@ -21,7 +21,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-is": "^19.3.1",
-    "sanity": "^6.28.2",
+    "sanity": "^7.1.0",
     "styled-components": "^6.7.0",
     "tailwindcss": "^4.3.5"
   },
