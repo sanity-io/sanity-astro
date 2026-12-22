@@ -11,18 +11,18 @@
     "start": "astro dev --port 4322"
   },
   "dependencies": {
-    "@astro-community/astro-embed-youtube": "^0.5.7",
-    "@astrojs/prism": "^3.3.0",
-    "@astrojs/react": "^4.4.1",
+    "@astro-community/astro-embed-youtube": "^0.5.10",
+    "@astrojs/prism": "^4.1.2",
+    "@astrojs/react": "^6.0.6",
     "@sanity/astro": "workspace:^",
-    "@sanity/client": "^8.11.0",
-    "@sanity/vision": "^7.0.0",
-    "astro": "5.4.1",
-    "astro-portabletext": "^0.11.3",
+    "@sanity/client": "^8.18.0",
+    "@sanity/vision": "^7.1.0",
+    "astro": "7.4.7",
+    "astro-portabletext": "^1.0.1",
     "prismjs": "^1.30.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sanity": "^7.0.0",
+    "sanity": "^7.1.0",
     "styled-components": "^6.7.0"
   },
   "devDependencies": {

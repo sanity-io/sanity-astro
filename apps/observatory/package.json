@@ -12,21 +12,21 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@astrojs/vercel": "^11.0.11",
-    "@sanity/client": "^8.11.0",
-    "@sanity/image-url": "^2.1.1",
-    "@sanity/preview-url-secret": "^4.1.4",
+    "@astrojs/vercel": "^11.0.22",
+    "@sanity/client": "^8.18.0",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/preview-url-secret": "^4.1.5",
     "@sanity/visual-editing-standalone": "^2.0.7",
-    "@vercel/functions": "^3.9.3",
+    "@vercel/functions": "^4.0.6",
     "astro": "^7.2.1",
-    "groq": "^7.0.0"
+    "groq": "^7.1.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@tailwindcss/vite": "^4.3.3",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
-    "vitest": "^4.0.18"
+    "vitest": "^4.1.11"
   },
   "engines": {
     "node": ">=22.21.0"

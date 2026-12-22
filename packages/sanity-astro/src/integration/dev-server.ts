@@ -17,7 +17,8 @@ export function spawnAstro(
 ): ChildProcessWithoutNullStreams {
   return spawn(astroBin(appDirectory), args, {
     cwd: path.resolve(repoRoot, appDirectory),
-    env: {...process.env, CI: 'true', NO_COLOR: '1', ...env},
+    // Astro's dev server answers no page requests while `VITEST` is set.
+    env: {...process.env, VITEST: undefined, CI: 'true', NO_COLOR: '1', ...env},
     stdio: ['ignore', 'pipe', 'pipe'],
   })
 }

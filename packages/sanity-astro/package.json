@@ -67,28 +67,29 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@sanity/client": "^8.11.0",
+    "@sanity/client": "^8.18.0",
     "@sanity/comlink": "^4.1.2",
     "@sanity/presentation-comlink": "^2.2.6",
     "@sanity/visual-editing-standalone": "^2.0.7",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@types/serialize-javascript": "^5.0.4",
-    "@vitest/coverage-v8": "4.1.0",
-    "astro": "7.4.2",
+    "@vitest/coverage-v8": "^4.1.11",
+    "astro": "7.4.7",
     "groq": "^7.0.0",
     "jsdom": "^29.1.1",
-    "playwright": "^1.52.0",
+    "playwright": "^1.66.1",
     "publint": "^0.3.24",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sanity": "^7.0.0",
     "serialize-javascript": "^7.1.2",
     "tsdown": "^0.23.0",
-    "type-fest": "^4.41.0",
+    "type-fest": "^5.10.0",
     "typescript": "^5.9.3",
     "vite": "^8.3.8",
-    "vitest": "^4.0.18"
+    "vitest": "^4.1.11"
   },
   "peerDependencies": {
     "@sanity/client": "^7.28.0 || ^8.11.0",
@@ -98,7 +99,7 @@
     "react-dom": "^18.2.0 || ^19.0.0",
     "react-is": "^18.2.0 || ^19.0.0",
     "sanity": "^3.99.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0",
-    "styled-components": "^6.1.19"
+    "styled-components": "^6.7.0"
   },
   "peerDependenciesMeta": {
     "@sanity/visual-editing-standalone": {
