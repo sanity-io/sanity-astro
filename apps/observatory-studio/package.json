@@ -11,11 +11,11 @@
     "typegen": "sanity schema extract --enforce-required-fields --force && sanity typegen generate"
   },
   "dependencies": {
-    "@sanity/icons": "^5.2.1",
-    "@sanity/vision": "^7.0.0",
+    "@sanity/icons": "^5.4.1",
+    "@sanity/vision": "^7.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sanity": "^7.0.0",
+    "sanity": "^7.1.0",
     "styled-components": "^6.7.0"
   },
   "devDependencies": {
