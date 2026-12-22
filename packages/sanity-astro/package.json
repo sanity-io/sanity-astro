@@ -68,7 +68,7 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
     "@sanity/client": "^8.11.0",
-    "@sanity/comlink": "^4.0.3",
+    "@sanity/comlink": "^4.1.2",
     "@sanity/presentation-comlink": "^2.2.3",
     "@sanity/visual-editing-standalone": "^2.0.7",
     "@types/react": "^19",
