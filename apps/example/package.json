@@ -26,6 +26,6 @@
     "styled-components": "^6.7.0"
   },
   "devDependencies": {
-    "@sanity/ui": "^3.2.0"
+    "@sanity/ui": "^4.4.17"
   }
 }
