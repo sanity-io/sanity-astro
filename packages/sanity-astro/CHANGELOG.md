@@ -1,5 +1,15 @@
 # @sanity/astro
 
+## 4.1.3
+
+### Patch Changes
+
+- [#557](https://github.com/sanity-io/sanity-astro/pull/557) [`11c819d`](https://github.com/sanity-io/sanity-astro/commit/11c819d94c167c0bfae96960c6e0574edb2b825b) Thanks [@stipsan](https://github.com/stipsan)! - Update `@sanity/visual-editing` to `^6.3.0`, and require `^2.0.7` of the optional `@sanity/visual-editing-standalone` peer dependency
+
+- [#554](https://github.com/sanity-io/sanity-astro/pull/554) [`97eab49`](https://github.com/sanity-io/sanity-astro/commit/97eab49d4ad975973226574debb091d3eb2df290) Thanks [@stipsan](https://github.com/stipsan)! - Require a stable `sanity` 7 release in the peer range (`^7.0.0` instead of `^7.0.0-0`)
+
+- [#549](https://github.com/sanity-io/sanity-astro/pull/549) [`4cf6808`](https://github.com/sanity-io/sanity-astro/commit/4cf680840a3e476cc0619672a691a78a1dbc660c) Thanks [@stipsan](https://github.com/stipsan)! - Support Sanity Studio v7. The embedded Studio renders `<Studio />` inside a `<Suspense>` boundary, which v7 requires.
+
 ## 4.1.2
 
 ### Patch Changes
