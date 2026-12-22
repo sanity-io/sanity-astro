@@ -1,5 +1,11 @@
 # @sanity/astro
 
+## 4.1.4
+
+### Patch Changes
+
+- [#563](https://github.com/sanity-io/sanity-astro/pull/563) [`4e8a4fe`](https://github.com/sanity-io/sanity-astro/commit/4e8a4feb85a89b63498d021b19693b8b533ca92e) Thanks [@stipsan](https://github.com/stipsan)! - Require `^6.7.0` of the `styled-components` peer dependency
+
 ## 4.1.3
 
 ### Patch Changes
