@@ -18,7 +18,7 @@
     "@sanity/astro": "workspace:^",
     "@sanity/client": "^8.18.0",
     "@sanity/vision": "^7.1.0",
-    "astro": "7.4.7",
+    "astro": "7.4.9",
     "astro-portabletext": "^1.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
