@@ -562,8 +562,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       idiomorph:
-        specifier: ^0.7.4
-        version: 0.7.4
+        specifier: ^0.9.0
+        version: 0.9.0
       react-is:
         specifier: ^18.2.0 || ^19.0.0
         version: 19.3.1
@@ -7569,8 +7569,8 @@ packages:
     resolution: {integrity: sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==}
     engines: {node: '>=0.10.0'}
 
-  idiomorph@0.7.4:
-    resolution: {integrity: sha512-uCdSpLo3uMfqOmrwXTpR1k/sq4sSmKC7l4o/LdJOEU+MMMq+wkevRqOQYn3lP7vfz9Mv+USBEqPvi0XhdL9ENw==}
+  idiomorph@0.9.0:
+    resolution: {integrity: sha512-45VkFGZFk82OGc1LDeQTiyZO/J1P2dfmlwZQsBLT4MbdjPHfVLlY9/xVa3rMphQ+Bw4DH6xBh/B8L5k8xF3pcw==}
 
   ieee754@1.2.1:
     resolution: {integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==}
@@ -20409,7 +20409,7 @@ snapshots:
     dependencies:
       safer-buffer: 2.1.2
 
-  idiomorph@0.7.4: {}
+  idiomorph@0.9.0: {}
 
   ieee754@1.2.1: {}
 
