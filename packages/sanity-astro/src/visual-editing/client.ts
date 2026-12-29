@@ -6,10 +6,10 @@ import {createRuntime} from './runtime.js'
 
 /** Serializable options the `.astro` component hands to the browser through `data-config`. */
 export interface VisualEditingConfig {
-  zIndex?: number | string
-  keepStegaOnCopy?: boolean
+  zIndex?: number | string | undefined
+  keepStegaOnCopy?: boolean | undefined
   /** Experimental: how the preview catches up with a change; see {@link RefreshStrategy}. */
-  experimental_refreshStrategy?: RefreshStrategy
+  experimental_refreshStrategy?: RefreshStrategy | undefined
 }
 
 /**
