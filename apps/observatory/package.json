@@ -16,9 +16,9 @@
     "@sanity/client": "^8.18.0",
     "@sanity/image-url": "^2.2.0",
     "@sanity/preview-url-secret": "^4.1.5",
-    "@sanity/visual-editing-standalone": "^2.0.7",
-    "@vercel/functions": "^4.0.6",
-    "astro": "^7.2.1",
+    "@sanity/visual-editing-standalone": "^2.0.8",
+    "@vercel/functions": "^4.0.10",
+    "astro": "^7.5.8",
     "groq": "^7.1.0"
   },
   "devDependencies": {
